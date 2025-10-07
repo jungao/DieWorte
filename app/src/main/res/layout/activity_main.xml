@@ -1,0 +1,218 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/dark_green_background"
+    android:padding="16dp"
+    tools:context="com.example.dieworte.MainActivity"> <EditText
+    android:id="@+id/et_german_word" android:layout_width="0dp"
+    android:layout_height="wrap_content"
+    android:layout_marginTop="32dp"
+    android:hint="German Word" android:textColorHint="@color/pink_text"
+    android:textColor="@color/pink_text"
+    android:backgroundTint="@color/light_gray_background"
+    android:padding="12dp"
+    android:textAlignment="center"
+    android:textSize="20sp"
+    android:imeOptions="actionNext"
+    android:inputType="text"
+    app:layout_constraintEnd_toEndOf="parent"
+    app:layout_constraintStart_toStartOf="parent"
+    app:layout_constraintTop_toTopOf="parent" />
+
+    <EditText
+        android:id="@+id/et_english_translation" android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
+        android:hint="English Translation" android:textColorHint="@color/yellow_text"
+        android:textColor="@color/yellow_text"
+        android:backgroundTint="@color/light_gray_background"
+        android:padding="12dp"
+        android:textAlignment="center"
+        android:textSize="20sp"
+        android:imeOptions="actionDone"
+        android:inputType="text"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/et_german_word" />
+
+    <Button
+        android:id="@+id/btn_flashcard" android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="40dp"
+        android:layout_marginEnd="8dp"
+        android:backgroundTint="@color/light_gray_button"
+        android:textColor="@color/white"
+        android:text="FLASHCARD" app:layout_constraintEnd_toStartOf="@+id/btn_english"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/et_english_translation" />
+
+    <Button
+        android:id="@+id/btn_english" android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="8dp"
+        android:backgroundTint="@color/light_gray_button"
+        android:textColor="@color/white"
+        android:text="ENGLISH" app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toEndOf="@+id/btn_flashcard"
+        app:layout_constraintTop_toTopOf="@+id/btn_flashcard" />
+
+    <Button
+        android:id="@+id/btn_input"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
+        android:layout_marginEnd="8dp"
+        android:backgroundTint="@color/light_gray_button"
+        android:textColor="@color/white"
+        android:text="INPUT"
+        app:layout_constraintEnd_toStartOf="@+id/btn_save"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/btn_flashcard" />
+
+    <Button
+        android:id="@+id/btn_save"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="8dp"
+        android:backgroundTint="@color/light_gray_button"
+        android:textColor="@color/white"
+        android:text="SAVE"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toEndOf="@+id/btn_input"
+        app:layout_constraintTop_toTopOf="@+id/btn_input" />
+
+    <Button
+        android:id="@+id/btn_utilities"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
+        android:layout_marginEnd="8dp"
+        android:backgroundTint="@color/light_gray_button"
+        android:textColor="@color/white"
+        android:text="UTILITIES"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toStartOf="@+id/btn_exit"
+        app:layout_constraintTop_toBottomOf="@id/btn_save"
+        />
+
+    <Button
+        android:id="@+id/btn_exit"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
+        android:layout_marginStart="8dp"
+        android:backgroundTint="@color/light_gray_button"
+        android:textColor="@color/white"
+        android:text="EXIT"
+        app:layout_constraintStart_toEndOf="@+id/btn_utilities"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/btn_save"
+        />
+
+    <TextView
+        android:id="@+id/tv_tier_label"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="TIER:"
+        android:textSize="18sp"
+        android:gravity="center_vertical"
+        android:layout_marginTop="16dp"
+        android:layout_marginStart="16dp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/btn_utilities"
+        app:layout_constraintBottom_toBottomOf="@id/spinner_tier"
+        />
+
+    <Spinner
+        android:id="@+id/spinner_tier"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
+        android:layout_marginEnd="16dp"
+        app:layout_constraintStart_toEndOf="@id/tv_tier_label"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/btn_utilities"
+        android:spinnerMode="dropdown"
+        android:gravity="center_vertical"
+        />
+
+    <GridLayout
+        android:id="@+id/glance_panel"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:columnCount="2"
+        android:rowCount="5"
+        android:layout_marginTop="32dp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/spinner_tier"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintVertical_bias="0"
+        >
+
+        <TextView style="@style/GlanceWordStyle"
+            android:id="@+id/tv_glance_word_1"
+            android:layout_columnWeight="1"
+            android:layout_width="0dp"
+            android:text="Word 1" />
+
+        <TextView style="@style/GlanceWordStyle"
+            android:id="@+id/tv_glance_word_2"
+            android:layout_columnWeight="1"
+            android:layout_width="0dp"
+            android:text="Word 2" />
+
+        <TextView style="@style/GlanceWordStyle"
+            android:id="@+id/tv_glance_word_3"
+            android:layout_columnWeight="1"
+            android:layout_width="0dp"
+            android:text="Word 3" />
+
+        <TextView style="@style/GlanceWordStyle"
+            android:id="@+id/tv_glance_word_4"
+            android:layout_columnWeight="1"
+            android:layout_width="0dp"
+            android:text="Word 4" />
+
+        <TextView style="@style/GlanceWordStyle"
+            android:id="@+id/tv_glance_word_5"
+            android:layout_columnWeight="1"
+            android:layout_width="0dp"
+            android:text="Word 5" />
+
+        <TextView style="@style/GlanceWordStyle"
+            android:id="@+id/tv_glance_word_6"
+            android:layout_columnWeight="1"
+            android:layout_width="0dp"
+            android:text="Word 6" />
+
+        <TextView style="@style/GlanceWordStyle"
+            android:id="@+id/tv_glance_word_7"
+            android:layout_columnWeight="1"
+            android:layout_width="0dp"
+            android:text="Word 7" />
+
+        <TextView style="@style/GlanceWordStyle"
+            android:id="@+id/tv_glance_word_8"
+            android:layout_columnWeight="1"
+            android:layout_width="0dp"
+            android:text="Word 8" />
+
+        <TextView style="@style/GlanceWordStyle"
+            android:id="@+id/tv_glance_word_9"
+            android:layout_columnWeight="1"
+            android:layout_width="0dp"
+            android:text="Word 9" />
+
+        <TextView style="@style/GlanceWordStyle"
+            android:id="@+id/tv_glance_word_10"
+            android:layout_columnWeight="1"
+            android:layout_width="0dp"
+            android:text="Word 10" />
+
+    </GridLayout>
+
+</androidx.constraintlayout.widget.ConstraintLayout>
